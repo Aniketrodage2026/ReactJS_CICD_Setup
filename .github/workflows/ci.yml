@@ -23,17 +23,17 @@ jobs:
             - name: "List directory"
               run: ls -la -lh   
 
-            - name: "Run linting"
-              run: npm run lint
-
-            - name: "install dependencies"
-              run: npm install
+            - name: "Install dependencies"
+              run: npm ci --include=dev
      
             - name: "List directory  after install"   
               run: ls -la -lh
 
+            - name: "Run linting"
+              run: npm run lint
+
             - name: "Run tests"
-              run: npm test
+              run: npm test -- --run
 
             - name: "Build the project"
               run: npm run build 
