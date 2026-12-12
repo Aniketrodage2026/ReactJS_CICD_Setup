@@ -23,6 +23,9 @@ jobs:
             - name: "List directory"
               run: ls -la -lh   
 
+            - name: "Run linting"
+              run: npm run lint
+
             - name: "install dependencies"
               run: npm install
      
@@ -35,3 +38,8 @@ jobs:
             - name: "Build the project"
               run: npm run build 
 
+            - name: "Upload production-ready build files"
+              uses: actions/upload-artifact@v3
+              with:
+                name: build
+                path: dist
