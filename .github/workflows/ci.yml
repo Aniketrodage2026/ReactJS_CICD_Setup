@@ -12,5 +12,26 @@ jobs:
             - name: "setup  Node.js"
               uses: actions/setup-node@v7
               with:
-                    node-version: 24 
+                    node-version: 24
+
+            - name: "check node version"    
+              run : node -v    
+
+            - name: "Clone the repositorty"
+              uses: actions/checkput@v2
+
+            - name: "List directory"
+              run: ls -la -lh   
+
+            - name: "install dependencies"
+              run: npm install
+     
+            - name: "List directory  after install"   
+              run: ls -la -lh
+
+            - name: "Run tests"
+              run: npm test
+
+            - name: "Build the project"
+              run: npm run build 
 
